@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Sözcük Türleri Oyunu</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin: 50px; }
+    .sentence { font-size: 22px; margin-bottom: 20px; }
+    .underline { text-decoration: underline; font-weight: bold; }
+    .options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 600px; margin: auto; }
+    .option { padding: 15px; border: 2px solid #333; cursor: pointer; }
+    .option:hover { background-color: #eee; }
+    .score { margin-top: 20px; font-size: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="sentence">
+    Bugün <span class="underline">kitap</span> okudum.
+  </div>
+
+  <div class="options">
+    <div class="option">İsim</div>
+    <div class="option">Fiil</div>
+    <div class="option">Sıfat</div>
+    <div class="option">Zarf</div>
+    <div class="option">Bağlaç</div>
+    <div class="option">Edat</div>
+    <div class="option">Zamir</div>
+    <div class="option">Ünlem</div>
+  </div>
+
+  <div class="score">Puan: 0</div>
+
+  <script>
+    let score = 0;
+    const correctAnswer = "İsim"; // "kitap" isim olduğu için doğru cevap
+    const options = document.querySelectorAll(".option");
+    const scoreBox = document.querySelector(".score");
+
+    options.forEach(opt => {
+      opt.addEventListener("click", () => {
+        if(opt.textContent === correctAnswer){
+          score++;
+          scoreBox.textContent = "Puan: " + score;
+          alert("Doğru! +1 puan");
+        } else {
+          alert("Yanlış!");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
