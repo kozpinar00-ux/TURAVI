@@ -1,65 +1,11 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <title>Sözcük Türleri Oyunu</title>
-  <style>
-    body { font-family: Arial, sans-serif; text-align: center; margin: 50px; }
-    .sentence { font-size: 28px; margin-bottom: 40px; }
-    .underline { text-decoration: underline; font-weight: bold; }
-    .options { 
-      display: grid; 
-      grid-template-columns: repeat(4, 1fr); 
-      gap: 20px; 
-      max-width: 800px; 
-      margin: auto; 
-    }
-    .option { 
-      padding: 30px; 
-      border: 3px solid #333; 
-      cursor: pointer; 
-      font-size: 22px; 
-      border-radius: 10px;
-    }
-    .option:hover { background-color: #eee; }
-    .score { margin-top: 30px; font-size: 24px; font-weight: bold; }
-  </style>
+  <meta charset="UTF-8" />
+  <meta http-equiv="refresh" content="0; url=index.html" />
+  <title>TURAVI — Sözcük Türleri Oyunu</title>
 </head>
 <body>
-  <div class="sentence">
-    Bugün <span class="underline">kitap</span> okudum.
-  </div>
-
-  <div class="options">
-    <div class="option">İsim</div>
-    <div class="option">Fiil</div>
-    <div class="option">Sıfat</div>
-    <div class="option">Zarf</div>
-    <div class="option">Bağlaç</div>
-    <div class="option">Edat</div>
-    <div class="option">Zamir</div>
-    <div class="option">Ünlem</div>
-  </div>
-
-  <div class="score">Puan: 0</div>
-
-  <script>
-    let score = 0;
-    const correctAnswer = "İsim"; // "kitap" isim olduğu için doğru cevap
-    const options = document.querySelectorAll(".option");
-    const scoreBox = document.querySelector(".score");
-
-    options.forEach(opt => {
-      opt.addEventListener("click", () => {
-        if(opt.textContent === correctAnswer){
-          score++;
-          scoreBox.textContent = "Puan: " + score;
-          alert("Doğru! +1 puan");
-        } else {
-          alert("Yanlış!");
-        }
-      });
-    });
-  </script>
+  <p>Oyun açılıyor... Yönlendirilmezsen <a href="index.html">buraya tıkla</a>.</p>
 </body>
 </html>
