@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TURAVI — Sözcük Türleri Oyunu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div>
+      <h1 class="brand">TURAVI</h1>
+      <p class="motto">"Başarı, zorluklarla yüzleşip onları aşabilme gücündedir."</p>
+    </div>
+    <div class="header-badges">
+      <span class="pill" id="bestScorePill">Rekor: 0</span>
+      <button type="button" class="ghost-btn" id="soundToggleBtn" title="Sesi Aç/Kapat">🔊 Ses Açık</button>
+    </div>
+  </header>
+
+  <!-- KURULUM EKRANI -->
+  <section id="setupView" class="panel setup-panel">
+    <h2>Oyun Kurulumu</h2>
+    <p class="muted">
+      4 oyun zemini, 3 renkli küp ve 8 sözcük türünü kapsayan 60 kartlık Türkçe oyunu.
+    </p>
+
+    <div class="setup-grid">
+      <div class="setup-group">
+        <label class="group-label">Oyun Modu</label>
+        <div class="choice-row">
+          <button type="button" class="choice-btn active" data-mode="single">1 Oyunculu</button>
+          <button type="button" class="choice-btn" data-mode="duo">2 Oyunculu (Küplü)</button>
+        </div>
+      </div>
+
+      <div class="setup-group" id="targetGroup">
+        <label class="group-label" id="targetLabel">Kart Sayısı</label>
+        <div class="choice-row" id="targetChoices"></div>
+      </div>
+    </div>
+
+    <div id="playerNamesRow" class="names-row hidden">
+      <div class="field">
+        <label for="player1Input">1. Oyuncu</label>
+        <input id="player1Input" type="text" maxlength="16" value="1. Oyuncu" />
+      </div>
+      <div class="field">
+        <label for="player2Input">2. Oyuncu</label>
+        <input id="player2Input" type="text" maxlength="16" value="2. Oyuncu" />
+      </div>
+    </div>
+
+    <div class="rules-box">
+      <strong>Nasıl Oynanır?</strong>
+      <span>Kırmızı, sarı veya mavi küpü at; gelen renkteki kartı çek ve altı çizili sözcüğün türünü bul. 2 oyunculu modda eşit tur sonunda hedefe ulaşan ya da önde olan oyuncu tacı kapar.</span>
+    </div>
+
+    <button type="button" class="primary-btn" id="startGameBtn">Oyunu Başlat →</button>
+  </section>
+
+  <!-- OYUN EKRANI -->
+  <section id="gameView" class="hidden">
+    <div class="status-bar">
+      <div id="playersStatus" class="players-status"></div>
+      <div class="meta-status">
+        <span id="roundInfo" class="pill">Kart 1 / 10</span>
+        <span id="deckCounts" class="deck-counts"></span>
+        <button type="button" class="ghost-btn small" id="backToMenuBtn">Menü</button>
+      </div>
+    </div>
+
+    <!-- 4 Adet Oyun Zemini -->
+    <div class="boards-wrap" id="boardsWrap" aria-label="4 Oyun Zemini"></div>
+
+    <!-- Küp ve Kart Alanı -->
+    <div class="play-area">
+      <div class="cube-card">
+        <div id="cubeBox" class="cube red" aria-live="polite">KIRMIZI</div>
+        <button type="button" class="primary-btn small" id="rollCubeBtn">Küpü At</button>
+        <span class="hint-text" id="cubeHint">Sıra sende: küpü atıp kart çek.</span>
+      </div>
+
+      <div class="question-card" id="questionCard">
+        <div class="card-top">
+          <span class="color-tag" id="cardColorTag">Hazır</span>
+          <span class="card-index" id="turnPrompt">Küp atılmasını bekliyor...</span>
+        </div>
+
+        <div class="sentence-box" id="sentenceBox">
+          Kart çekmek için <strong>Küpü At</strong> butonuna bas.
+        </div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div id="feedbackBox" class="feedback-box hidden" role="status">
+          <div id="feedbackTitle" class="feedback-title"></div>
+          <p id="feedbackNote" class="feedback-note"></p>
+          <button type="button" class="primary-btn small" id="nextTurnBtn">Sonraki Kart →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BİTİŞ EKRANI -->
+  <section id="endView" class="panel end-panel hidden">
+    <div id="endVisual" class="end-visual"></div>
+    <h2 id="winnerTitle">Oyun Bitti!</h2>
+    <p id="winnerSubtitle" class="muted"></p>
+    <div id="summaryGrid" class="summary-grid"></div>
+    <div class="end-actions">
+      <button type="button" class="primary-btn" id="replayBtn">Tekrar Oyna</button>
+      <button type="button" class="ghost-btn" id="endMenuBtn">Ana Menüye Dön</button>
+    </div>
+  </section>
+</div>
+
+<!-- Klasik sıralı yükleme: file:// üzerinde de CORS hatası olmadan çalışır -->
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
